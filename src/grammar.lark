@@ -1,0 +1,30 @@
+// Грамматика учебного конфигурационного языка, вариант 24.
+// Ввод: stdin. Выход: YAML-файл. Постфиксные вычисления.
+
+start: statement*
+
+statement: const_def | expr_stmt
+
+const_def: "global" NAME "=" value ";"
+expr_stmt: (postfix | value) ";"?
+
+postfix: "#(" token+ ")"
+?token: NAME | NUMBER | STRING | OP | FUNC
+
+pair: NAME ":" value
+
+dict: "{" [pair (";" pair)* ";"?] "}"
+
+value: number | string | dict
+
+NAME: /[A-Z]+/
+NUMBER: /[0-9]+/
+STRING: /@"[^"]*"/
+OP: /[+\-*\/]/
+FUNC: /(ord|max)(\(\))?/
+
+number: NUMBER
+string: STRING
+
+%ignore /[ \t\r\n]+/
+%ignore /%\{[\s\S]*?%\}/
